@@ -45,27 +45,27 @@ const MONSTER_VISUALS: Record<
   { emoji: string; accentClass: string; ringClass: string }
 > = {
   squat: {
-    emoji: '🪨',
+    emoji: '🦥',
     accentClass: 'from-stone-700/60 to-slate-900',
     ringClass: 'border-stone-400/50',
   },
   overhead_reach: {
-    emoji: '🐉',
+    emoji: '😴',
     accentClass: 'from-amber-700/50 to-slate-900',
     ringClass: 'border-amber-400/50',
   },
   side_bend: {
-    emoji: '🐍',
+    emoji: '🦴',
     accentClass: 'from-emerald-800/50 to-slate-900',
     ringClass: 'border-emerald-400/50',
   },
   neck_tilt: {
-    emoji: '👻',
+    emoji: '💢',
     accentClass: 'from-indigo-800/50 to-slate-900',
     ringClass: 'border-indigo-400/50',
   },
   high_knees: {
-    emoji: '🕷️',
+    emoji: '🐛',
     accentClass: 'from-rose-900/50 to-slate-900',
     ringClass: 'border-rose-400/50',
   },

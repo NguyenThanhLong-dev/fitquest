@@ -21,7 +21,7 @@ export const i18n = {
   home: {
     title: 'FitQuest',
     dungeonTag: 'Hầm Ngục Vận Động · Local AI',
-    storyLine: 'Hang động Cứng Cổ đang chờ bạn…',
+    storyLine: 'Deadline Đồ Án và lũ quái đau mỏi đang chờ bạn…',
     description:
       'Đánh bại quái vật bằng chính chuyển động của bạn trong 5–10 phút ngay tại bàn học, kiểm chứng bằng camera trên máy.',
     nameLabel: 'Tên hiệp sĩ (không bắt buộc)',
@@ -582,29 +582,29 @@ export const i18n = {
 
     monsters: {
       squat: {
-        name: 'Golem Đá',
-        bossName: 'Đại Golem Hắc Thạch',
-        actionLabel: 'Squat để đập giáp đá',
+        name: 'Trì Trệ Lười Biếng',
+        bossName: 'Deadline Đồ Án',
+        actionLabel: 'Squat để đánh bay sự trì trệ',
       },
       overhead_reach: {
-        name: 'Rồng Ngái Ngủ',
-        bossName: 'Hỏa Long Thức Giấc',
-        actionLabel: 'Vươn vai giữ 2s để nạp chưởng',
+        name: 'Cơn Buồn Ngủ',
+        bossName: 'Cơn Buồn Ngủ 3 Giờ Sáng',
+        actionLabel: 'Vươn vai giữ 2s để xua tan cơn buồn ngủ',
       },
       side_bend: {
-        name: 'Rắn Lắc',
-        bossName: 'Mãnh Xà Bóng Đêm',
-        actionLabel: 'Nghiêng người giữ 1,5s để né độc',
+        name: 'Thoái Hóa Cột Sống',
+        bossName: 'Ác Ma Cột Sống',
+        actionLabel: 'Nghiêng người giữ 1,5s để nắn thẳng cột sống',
       },
       neck_tilt: {
-        name: 'Bóng Ma Cứng Cổ',
-        bossName: 'Ác Linh Khóa Cổ',
-        actionLabel: 'Nghiêng cổ giữ 2s để phá nguyền',
+        name: 'Đau Mỏi Vai Gáy',
+        bossName: 'Chúa Tể Vai Gáy',
+        actionLabel: 'Nghiêng cổ giữ 2s để giải phóng vai gáy',
       },
       high_knees: {
-        name: 'Nhện Nhảy',
-        bossName: 'Chúa Nhện Hầm Ngục',
-        actionLabel: 'Nâng gối liên hoàn để chặn tơ',
+        name: 'Bug Bất Tử',
+        bossName: 'Bug Production',
+        actionLabel: 'Nâng gối liên hoàn để dập bug',
       },
     } satisfies Record<
       ExerciseId,

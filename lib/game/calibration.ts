@@ -22,7 +22,7 @@ import type { PostureMode } from '@/lib/game/engineAdapter';
  * Hằng số bật/tắt trang /calibrate và đường dẫn nhỏ trong bảng Debug của /play.
  * Đặt về `false` để ẩn hoàn toàn công cụ hiệu chỉnh sau khi xong đợt thu số liệu.
  */
-export const CALIBRATION_MODE = true;
+export const CALIBRATION_MODE = false; // bật true khi cần thu thập số liệu hiệu chỉnh
 
 /** Định danh phiên bản bộ ngưỡng hiện tại (chỉ đọc từ THRESHOLDS & CONFIG của pose-engine.ts). */
 export const THRESHOLDS_VERSION = 'fitquest-thresholds-v1-baseline';

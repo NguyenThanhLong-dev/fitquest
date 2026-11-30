@@ -136,7 +136,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   lastSummary: null,
   livenessStats: createEmptyLivenessStats(),
 
-  soundEnabled: true,
+  soundEnabled: false, // tắt mặc định: khảo sát cho thấy người dùng ghét bị làm phiền
   toggleSound: () => set((state) => ({ soundEnabled: !state.soundEnabled })),
 
   cosmeticInventory: [],
