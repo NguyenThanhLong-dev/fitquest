@@ -496,7 +496,11 @@ export function analyzeReps(reps: RepSummary[]): Analysis {
       if (sum / n < CONFIG.loopRmse) { score += 0.6; flags.push('LOOPED_MOTION'); }
     }
     if (rs.length >= 6) {
-      const d = rs.map(r => r.durationMs), cv = std(d) / mean(d);
+      // Động tác giữ: thời gian giữ (holdMs) cố định theo luật nên chỉ đo nhịp trên pha vào tư thế
+      // (durationMs - holdMs). Đo cả rep sẽ bắt nhầm người tập thật vì phần lớn rep là 2 giây cố định.
+      const isHold = (EXERCISES[rs[0].exercise]?.holdMs ?? 0) > 0;
+      const d = rs.map(r => isHold ? Math.max(0, r.durationMs - r.holdMs) : r.durationMs);
+      const m = mean(d), cv = m > 0 ? std(d) / m : 0;
       if (cv < CONFIG.uniformCv) { score += 0.3; flags.push('UNIFORM_TEMPO'); }
     }
   }

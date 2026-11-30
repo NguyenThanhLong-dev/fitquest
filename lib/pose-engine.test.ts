@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
-  EXERCISES, RepCounter, SessionGuard, finalizeRun, levelFromXp, xpForLevel, weeklyScore,
+  EXERCISES, RepCounter, SessionGuard, finalizeRun, analyzeReps, levelFromXp, xpForLevel, weeklyScore,
   makeMockPlayers, rankOf, rewardForRank, makeRng, newSeed,
   type Frame, type Landmark, type RepResult, type RepSummary,
 } from './pose-engine';
@@ -143,5 +143,23 @@ describe('XP, level, leaderboard helpers', () => {
   it('newSeed returns a 32-bit unsigned integer', () => {
     const s = newSeed();
     expect(Number.isInteger(s) && s >= 0 && s < 2 ** 32).toBe(true);
+  });
+});
+describe('UNIFORM_TEMPO với động tác giữ', () => {
+  const holdRep = (entryMs: number, holdMs = 2000): RepSummary => ({
+    exercise: 'neck_tilt', durationMs: entryMs + holdMs, maxProgress: 1.2, holdMs,
+    peakVelocity: 2, reversals: 1, quality: 0.9,
+    trajectory: Array.from({ length: 20 }, (_, i) => Math.min(1.2, 0.3 + i * (0.4 + entryMs / 5000))),
+    xp: Math.round(EXERCISES.neck_tilt.baseXp * 0.9),
+  });
+
+  it('không gắn cờ người tập thật: pha vào tư thế dao động tự nhiên dù thời gian giữ cố định 2s', () => {
+    const reps = [380, 450, 320, 510, 400, 470, 350, 430, 390, 480].map(e => holdRep(e));
+    expect(analyzeReps(reps).flags).not.toContain('UNIFORM_TEMPO');
+  });
+
+  it('vẫn gắn cờ khi pha vào tư thế giống hệt nhau (máy/video phát lặp)', () => {
+    const reps = Array.from({ length: 8 }, () => holdRep(400));
+    expect(analyzeReps(reps).flags).toContain('UNIFORM_TEMPO');
   });
 });
